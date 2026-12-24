@@ -16,6 +16,7 @@ from .errors import (
     SmartmeterLoginError,
     SmartmeterQueryError,
 )
+from .tls import IntermediateCAAdapter, create_ssl_context
 
 logger = logging.getLogger(__name__)
 
@@ -110,6 +111,10 @@ class Smartmeter:
         """
         if self._is_authenticated and self._validate_session():
             return self
+
+        # Mounted here and not in __init__, because loading certificates blocks
+        # and the client is created inside the Home Assistant event loop.
+        self.session.mount(const.HOST_URL, IntermediateCAAdapter(create_ssl_context()))
 
         logger.debug("Attempting login to %s", const.AUTH_URL)
         try:

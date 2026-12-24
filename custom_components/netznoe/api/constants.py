@@ -1,6 +1,7 @@
 """API constants for Netz NO Smartmeter."""
 
 # Netz NO API URLs
+HOST_URL = "https://smartmeter.netz-noe.at/"
 BASE_URL = "https://smartmeter.netz-noe.at/orchestration/"
 AUTH_URL = "https://smartmeter.netz-noe.at/orchestration/Authentication/Login"
 
